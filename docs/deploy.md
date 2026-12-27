@@ -26,7 +26,7 @@ Cloudflare's GitHub app is connected to this repository (Workers Builds) and bui
 - The build settings above: in the Cloudflare dashboard, Workers, `111-network`, Settings, Build. No file here holds them.
 - The domain is connected in the Cloudflare dashboard, **not** in `cloudflare.config.ts`: a `domains` entry there would be applied by the next deploy.
 
-Everything in Cloudflare that belongs to this site carries the tag `project: 111-network`. Tags are set in Cloudflare, not in this repository.
+Everything in Cloudflare that belongs to this site and can carry a tag has `project: 111-network`: the Worker, the domain, its DNS records and its header ruleset. The custom domain, the certificates and the Web Analytics entry can't be tagged. Tags are set in Cloudflare, not in this repository.
 
 The site needs no environment variables and no secrets. The Cloudflare key belongs to the build in Cloudflare, never in this repository.
 
