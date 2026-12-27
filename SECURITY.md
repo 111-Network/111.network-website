@@ -6,7 +6,7 @@ This file covers the **website** at https://111.network: the code in this reposi
 
 Please report privately. Do not open a public issue for a security problem.
 
-1. Preferred: GitHub private vulnerability reporting, at <https://github.com/111-Network/111.network/security/advisories/new>. It opens a draft advisory that only maintainers can read.
+1. Preferred: GitHub private vulnerability reporting, at <https://github.com/111-Network/111.network-website/security/advisories/new>. It opens a draft advisory that only maintainers can read.
 2. If that form is not available, open an issue that says only that you have a security report and how we can reach you. Keep the details out of the issue; we will contact you.
 
 Please include what you found, the URL or file involved, steps to reproduce, and what you think the impact is. A proof of concept helps; attacking live visitors, scraping, or load testing does not, and is not authorised by this policy.
