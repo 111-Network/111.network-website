@@ -7,16 +7,26 @@ The site is a folder of files. `pnpm build` writes it to `dist/`, and the Cloudf
 | `main` | production, https://111.network |
 | any other branch | a preview with its own address |
 
-> **Not yet, as of 2026-12-23:** this GitHub organization isn't connected to Cloudflare, so a push does not deploy by itself. Until it is, the maintainer publishes each finished build by hand, and a revert has to be published too.
+Cloudflare's GitHub app is connected to this repository (Workers Builds) and builds each push. The build installs from the lockfile and fails if the copy check fails. A failed build changes nothing online.
 
-Cloudflare builds each push: `pnpm build`, then `pnpm cf deploy ./dist` on `main` or `pnpm cf previews deploy ./dist` on other branches. The build installs from the lockfile and fails if the copy check fails.
+| Build setting | Value |
+|---|---|
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `pnpm run build` |
+| Deploy command | `pnpm cf deploy ./dist` |
+| Preview command, other branches | `pnpm cf previews deploy ./dist` |
+| Variables and secrets | none |
 
 ## Where things are set
 
 - `cloudflare.config.ts`: account, Worker name, how addresses map to files. There is no Wrangler file.
 - `public/_headers`: security headers and caching. When several rules match an address their values are joined, so never set `Cache-Control` on `/*`.
 - `.nvmrc`, `packageManager` in `package.json`: the Node and pnpm versions.
+- The build settings above: in the Cloudflare dashboard, Workers, `111-network`, Settings, Build. No file here holds them.
 - The domain is connected in the Cloudflare dashboard, **not** in `cloudflare.config.ts`: a `domains` entry there would be applied by the next deploy.
+
+Everything in Cloudflare that belongs to this site carries the tag `project: 111-network`. Tags are set in Cloudflare, not in this repository.
 
 The site needs no environment variables and no secrets. The Cloudflare key belongs to the build in Cloudflare, never in this repository.
 
@@ -28,6 +38,12 @@ The Cloudflare Web Analytics script must stay off for this domain, including its
 pnpm check          # ends with a deploy dry run, which needs no key
 pnpm start          # http://localhost:3000, same address and header rules as Cloudflare
 ```
+
+## Check a deploy
+
+1. The commit on GitHub shows Cloudflare's check. Its details lead to the build log.
+2. In the Cloudflare dashboard, Workers, `111-network`, Deployments, the newest entry belongs to that commit.
+3. https://111.network answers, `/demo` loads, and an unknown address gives the 404 page.
 
 ## Undo a deploy
 
